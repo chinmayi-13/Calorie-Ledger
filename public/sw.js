@@ -1,0 +1,4 @@
+const CACHE='ledger-shell-v2';
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);const r=await fetch('/');const html=await r.clone().text();await c.put('/',r);const assets=[...html.matchAll(/(?:src|href)="(\/assets\/[^\"]+)"/g)].map(m=>m[1]);await c.addAll([...assets,'/manifest.webmanifest','/icon-192.png','/icon-512.png']);await self.skipWaiting()})())});
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;e.respondWith((async()=>{try{return await fetch(e.request)}catch{return (await caches.match(e.request))||(e.request.mode==='navigate'?await caches.match('/'):Response.error())}})())});

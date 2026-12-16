@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {calculate,defaultProfile} from '../src/profile.js';
+test('profile estimates and targets',()=>{const p=calculate({age:21,height:180,weight:103,sex:'female',activity:'1.45'});assert.equal(p.bmr,1889);assert.equal(p.plans[1].target,p.maintenance-500);assert.equal(p.category,'Obesity class I range');});test('blank profile rejected',()=>assert.equal(calculate(defaultProfile),null));

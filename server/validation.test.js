@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validDate,normalizeItems} from './validation.js';
+test('calendar validation',()=>{assert.equal(validDate('2026-02-30'),false);assert.equal(validDate('2026-12-16'),true)});test('food validation',()=>{assert.equal(normalizeItems([{name:'Rice',calories:123.4}])[0].calories,123);assert.throws(()=>normalizeItems([{name:'Rice',calories:-1}]))});

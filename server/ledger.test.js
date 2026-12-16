@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {roll,shift} from '../src/ledger.js';
+test('rollover keeps total only and retains old totals',()=>{const s=roll({day:'2026-12-16',entries:[{items:[{calories:200},{calories:50}]}],history:{'2026-12-10':100,'2026-12-15':300},target:2100},'2026-12-17');assert.deepEqual(s.entries,[]);assert.deepEqual(s.history,{'2026-12-10':100,'2026-12-15':300,'2026-12-16':250});assert.equal(shift('2027-01-01',-1),'2026-12-31')});
