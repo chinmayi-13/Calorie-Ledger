@@ -1,55 +1,86 @@
-# Calorie Ledger
+# Calorie Ledger 🍽️
 
-An AI-powered personal calorie tracker designed to simplify everyday food logging, particularly for Indian home-cooked meals. Built as a Progressive Web App (PWA), Calorie Ledger supports intelligent calorie estimation through natural language descriptions and food photographs.
+*What if tracking calories was as simple as describing what you ate?*
 
-## Features
+Calorie tracking sounds simple until you're trying to figure out how many calories are in two garitelu of annam, a little pappu and some homemade coconut roti pachadi.
 
-- **AI-powered calorie estimation** using Google Gemini.
-- **Telugu-English food recognition** for regional dishes and household portion measurements.
-- **Multimodal input** supporting text, camera capture and up to three food images.
-- **Manual food logging** with editable calorie estimates.
-- **Personalised calorie targets** based on BMI, BMR, TDEE and activity levels.
-- **Calorie analytics** with 7-day and 30-day summaries.
-- **Automatic data management** with daily rollover and 30-day historical data retention.
-- **Progressive Web App** installable on mobile devices.
-- **Privacy-focused storage** without account registration or an external database.
-- **Protected API endpoints** using a private access code.
+That got me thinking — could generative AI make everyday food tracking more intuitive, especially for Indian home-cooked meals?
 
-## Technology Stack
+One question led to another. Could it understand regional languages? Interpret food photographs? Estimate household portions? Could I turn all of this into a lightweight mobile experience without relying on paid infrastructure?
+
+And that's how **Calorie Ledger** came together — a personal experiment at the intersection of AI, software development and everyday life.
+
+## ✨ What It Can Do
+
+- **Describe it.** Estimate calories using natural language, including Telugu-English food descriptions.
+- **Snap it.** Analyse food photographs, with support for up to three images alongside a description.
+- **Customise it.** Review and edit AI-generated estimates or log meals manually.
+- **Personalise it.** Calculate BMI, BMR and TDEE to establish individual calorie goals.
+- **Track it.** Visualise calorie consumption through 7-day and 30-day summaries.
+- **Install it.** Use it as a Progressive Web App directly from a mobile home screen.
+- **Keep it simple.** Automatic daily rollover, rolling 30-day history and local-first data storage.
+
+## 🧩 A Little Beyond Calorie Counting
+
+One of the more interesting aspects of this project was exploring how AI interprets everyday language.
+
+Household measurements aren't always standardised. A *garite* isn't necessarily a fixed quantity, *koncham* means a little, and *roti pachadi* refers to traditional ground chutney rather than flatbread.
+
+The estimation prompt incorporates this regional context while accounting for portion uncertainty, cooking methods and ingredients.
+
+Rather than treating AI-generated numbers as absolute answers, the application allows users to review the assumptions and make adjustments before saving.
+
+## 🛠️ Under the Hood
 
 | Component | Technology |
 |---|---|
 | Frontend | React, Vite, CSS |
 | Backend | Node.js, Express.js |
-| AI Integration | Google Gemini API |
-| Data Storage | Browser localStorage |
-| Mobile Support | Progressive Web App |
-| Deployment | Render |
-| Version Control | Git, GitHub |
+| Artificial Intelligence | Google Gemini API |
+| Data Persistence | Browser localStorage |
+| Mobile Experience | Progressive Web App |
+| Hosting | Render |
+| Testing | Node.js Test Runner |
 
-## System Architecture
+### Architecture
 
+```text
+         Text + Food Images
+                 │
+                 ▼
+          React Frontend
+                 │
+                 ▼
+          Express Backend
+                 │
+                 ▼
+          Google Gemini API
+                 │
+                 ▼
+        Editable Food Breakdown
+                 │
+                 ▼
+           Local Storage
 ```
-User (Mobile / Desktop)
-          |
-    React + Vite
-          |
-    Express Backend
-          |
-    Google Gemini API
-```
 
-Profile information, meal entries and historical calorie totals are stored locally on the user's device. The backend handles AI estimation requests and protects API credentials.
+The application uses a lightweight architecture, keeping personal records on the device while handling AI requests through a protected backend.
 
-## Getting Started
+## 🔍 Things I Explored Along the Way
+
+- Multimodal generative AI and contextual prompt engineering.
+- Regional language understanding and ambiguous portion estimation.
+- Secure API integration and environment variable management.
+- Browser-based data persistence and automated data lifecycle management.
+- Progressive Web Apps and offline functionality.
+- Full-stack application hosting within free-tier constraints.
+
+## 🚀 Try It Locally
 
 ### Prerequisites
 
 - Node.js 24
 - npm
-- Google Gemini API key (optional for manual tracking)
-
-### Installation
+- A Gemini API key for AI-powered features
 
 ```bash
 git clone https://github.com/chinmayi-13/Calorie-Ledger.git
@@ -73,61 +104,30 @@ Start the development server:
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser.
+Open `http://localhost:5173`.
 
-## Production Deployment
+Manual tracking works without an API key.
 
-```bash
-npm ci --include=dev
-npm run build
-npm start
-```
-
-For deployment on a Node.js-compatible hosting platform, configure `HOST=0.0.0.0`, the Gemini credentials and a strong private `ACCESS_CODE`. Use the port assigned by the hosting provider.
-
-Never commit the `.env` file or expose API credentials.
-
-The application is deployed on Render using HTTPS.
-
-## Mobile Installation
-
-1. Open the deployed application in Safari on an iPhone.
-2. Tap Share and select Add to Home Screen.
-3. Open the installed web app.
-4. Configure your profile and private access code.
-
-Manual tracking can work offline once the application shell has been cached. AI estimation requires an internet connection.
-
-## Privacy and Data Management
-
-- Personal profile information and calorie records remain on the user's device.
-- Historical daily calorie totals are retained for a rolling 30-day period.
-- Individual meal details are discarded during daily rollover.
-- Food photographs are not permanently stored by the application.
-- Food descriptions and images are sent to Gemini only when AI estimation is requested.
-- API credentials remain on the backend.
-- No external database or account registration is required.
-
-## Testing
+### Testing and Production Build
 
 ```bash
 npm test
 npm run build
+npm start
 ```
 
-Unit tests cover calorie ledger operations, profile calculations and input validation.
+## 🌱 Keeping It Simple
 
-## Limitations
+Calorie Ledger intentionally avoids external databases, account registration and unnecessary infrastructure.
 
-- AI-generated calorie estimates are approximate and should be reviewed before saving.
-- BMI, BMR and TDEE calculations are estimates, not medical advice.
-- Local data does not automatically synchronise across devices.
-- Clearing application storage may erase saved records.
-- The application implements an in-memory limit of 10 AI requests per day, which resets on server restart.
-- AI availability and hosting performance depend on provider limits.
+Personal profiles and calorie records remain on the device, historical daily totals are automatically removed after 30 days, and food photographs are not permanently stored by the application. Images and descriptions are sent to Gemini only when an AI estimate is requested.
 
-## Author
+AI estimates are approximate and editable, while profile calculations serve as general informational estimates rather than medical advice. Data remains device-specific, and AI availability depends on provider limits.
 
-Developed by Naga Chinmayi Lanka.
+## 💭 Beyond the Project
 
-[GitHub Profile](https://github.com/chinmayi-13)
+What started as a small everyday inconvenience became an opportunity to explore how emerging technologies can solve surprisingly ordinary problems.
+
+For me, that's part of what makes building things interesting — noticing something, questioning how it could work differently, experimenting with an idea and eventually turning it into something useful.
+
+*Sometimes, the most interesting projects begin with a simple "what if?"*
